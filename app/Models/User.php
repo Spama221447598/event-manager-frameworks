@@ -3,10 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+ HEAD
+
+use Database\Factories\UserFactory;
+ f5fe564d49d9b915edf037349d39e4429fd556aa
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
+ HEAD
 /**
  * User Model
  *
@@ -26,6 +30,14 @@ class User extends Authenticatable
     const ROLE_ATTENDEE = 'attendee';
 
     /**
+
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    /**
+ f5fe564d49d9b915edf037349d39e4429fd556aa
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -34,10 +46,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+ HEAD
         'role',
         'phone',
         'bio',
         'avatar',
+
+ f5fe564d49d9b915edf037349d39e4429fd556aa
     ];
 
     /**
@@ -62,6 +77,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+ HEAD
 
     // ─── Role Helpers ────────────────────────────────────────────────
 
@@ -164,3 +180,6 @@ class User extends Authenticatable
         return $query->where('role', self::ROLE_ATTENDEE);
     }
 }
+
+}
+ f5fe564d49d9b915edf037349d39e4429fd556aa
