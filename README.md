@@ -1,59 +1,153 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+PS C:\xampp\htdocs\laravel_projects\Event Management System> git push -u origin main
+To https://github.com/Spama221447598/event-manager-frameworks.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/Spama221447598/event-manager-frameworks.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+PS C:\xampp\htdocs\laravel_projects\Event Management System>  git pull origin main --allow-unrelated-histories
+error: Pulling is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+A README.md file at the root of the repository, detailing:
+o Technologies and frameworks used.
+o Setup and installation instructions.
+o A guide on how to use the developed application platform, including user registration,
+posting, and administrative functions.
+o Additional documentation inside the code, such as comments and docstrings, to explain
+the purpose and logic of complex code sections.
+2. Live Demo (Optional but Recommended):
+• A link to a live version of the blog platform hosted on a platform
+# Event Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A robust, web-based platform built to streamline the process of organizing, discovering, and managing events. The application provides roles for administrators, event organizers, and standard users to interact seamlessly.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🛠️ Technologies and Frameworks Used
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This application is built using a modern, scalable web development stack:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+*   **Backend Framework:** [Laravel 11](https://laravel.com) (PHP 8.2+)
+*   **Database:** MySQL / MariaDB (via XAMPP)
+*   **Frontend Templating:** Blade Template Engine
+*   **Styling & UI:** Tailwind CSS / Bootstrap 5
+*   **Version Control:** Git & GitHub
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## ⚙️ Setup and Installation Instructions
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Follow these steps to set up and run the application locally on your machine using XAMPP:
 
-## Laravel Sponsors
+### Prerequisite Checklist
+*   [XAMPP](https://apachefriends.org) installed (with PHP 8.2+ and MySQL enabled).
+*   [Composer](https://getcomposer.org) installed globally.
+*   [Node.js and npm](https://nodejs.org) installed.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Step-by-Step Installation
 
-### Premium Partners
+1. **Clone the Repository**
+   Open your terminal (e.g., PowerShell in XAMPP `htdocs`), navigate to your project folder, and ensure your branch is tracked:
+   ```bash
+   cd "C:\xampp\htdocs\laravel_projects\Event Management System"
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. **Install Composer Dependencies**
+   ```bash
+   composer install
+   ```
 
-## Contributing
+3. **Install Frontend Dependencies**
+   ```bash
+   npm install && npm run build
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Configure Environment Variables**
+   Copy the example environment file to create your own configuration:
+   ```bash
+   cp .env.example .env
+   ```
 
-## Code of Conduct
+5. **Generate the Application Key**
+   ```bash
+   php artisan key:generate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. **Configure the Database Connection**
+   Open the `.env` file in your text editor and update the database fields to match XAMPP defaults:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=event_management_db
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-## Security Vulnerabilities
+7. **Run Database Migrations and Seeders**
+   Create the database tables and populate them with initial mock data (including admin accounts):
+   ```bash
+   php artisan migrate --seed
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+8. **Start the Development Server**
+   ```bash
+   php artisan serve
+   ```
+   The application will now be available locally at `http://127.0.0.1:8000`.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📖 User Application Guide
+
+This platform features a role-based access control system tailored for three distinct user activities:
+
+### 1. User Registration & Authentication
+*   **Registration:** New users can sign up by clicking **Register** on the navbar, filling in their name, email, and password.
+*   **Login:** Registered users use the **Login** portal to access their specific dashboard.
+*   **Session Management:** Users can update their profiles or securely log out at any time.
+
+### 2. Posting and Managing Events
+*   **Creating Events:** Logged-in users (or organizers) can navigate to their dashboard and click **Create Event**. They must fill out a form specifying the title, description, date, time, venue, and ticketing info.
+*   **Managing Posts:** Creators can view a dedicated list of their own events to **Edit** event details or **Delete/Cancel** an event if schedules change.
+*   **Browsing:** Public visitors can search, filter, and view event details without mandatory registration.
+
+### 3. Administrative Functions
+*   **Admin Dashboard:** Dedicated system administrators gain access to a restricted backend control panel.
+*   **User Management:** Admins can view, edit, suspend, or delete any user or organizer account violating community guidelines.
+*   **Content Moderation:** Admins possess global privileges to approve pending event submissions, hide inappropriate listings, and manage event categories.
+
+---
+
+## 💻 Internal Code Documentation & Standards
+
+To ensure code maintainability, complex logic within this project is strictly documented using clean architectural patterns:
+
+### Eloquent Observers
+Instead of cluttering controllers, side-effects (like sending automated emails or generating system logs upon event creation) are handled using isolated **Laravel Observers** located in the `app/Observers/` directory.
+
+### Structural Code Standards
+*   **PHPDoc Blocks:** Every controller method, model relationship, and service class includes a structural block defining input parameters, returned types, and structural intent.
+*   **Inline Explanations:** Non-obvious logic steps—such as multi-table database transactions or time-zone offset conversions—include explicit inline comments.
+
+*Example pattern used within this codebase:*
+```php
+/**
+ * Handle the Event "created" event.
+ * Triggered automatically via app/Observers/EventObserver.php
+ *
+ * @param  \App\Models\Event  \$event
+ * @return void
+ */
+public function created(Event \$event)
+{
+    // Check if the event requires administrative verification prior to publishing
+    if (\$event->requires_moderation) {
+        Notification::send(Admin::all(), new NewEventAwaitingApproval(\$event));
+    }
+}
+```
